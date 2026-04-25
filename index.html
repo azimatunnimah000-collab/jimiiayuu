@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ruang Jimiii ✨</title>
+    
+    <!-- Fonts: Quicksand for a cute, rounded look -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Quicksand', 'sans-serif'],
+                    },
+                    colors: {
+                        pastel: {
+                            pink: '#FFE4E6',
+                            blue: '#E0F2FE',
+                            purple: '#F3E8FF',
+                            green: '#DCFCE7',
+                            yellow: '#FEF9C3',
+                            peach: '#FFEDD5',
+                            text: '#475569'
+                        }
+                    },
+                    animation: {
+                        'bounce-slow': 'bounce 3s infinite',
+                        'fade-in': 'fadeIn 0.5s ease-out',
+                    },
+                    keyframes: {
+                        fadeIn: {
+                            '0%': { opacity: '0', transform: 'translateY(10px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #FAFAFA;
+            background-image: radial-gradient(#FFE4E6 1px, transparent 1px);
+            background-size: 20px 20px;
+            color: #475569;
+        }
+        
+        /* Custom Scrollbar for aesthetic */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #FAFAFA; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #FBCFE8; 
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #F9A8D4; 
+        }
+
+        /* Glassmorphism Card Style */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 10px 25px rgba(244, 114, 182, 0.1);
+        }
+
+        .input-aesthetic {
+            background: #FAFAFA;
+            border: 2px solid #F3E8FF;
+            transition: all 0.3s ease;
+        }
+        .input-aesthetic:focus {
+            outline: none;
+            border-color: #F9A8D4;
+            background: #FFF;
+            box-shadow: 0 0 0 3px rgba(249, 168, 212, 0.2);
+        }
+    </style>
+</head>
+<body class="min-h-screen py-8 px-4 sm:px-6 lg:px-8">
+
+    <!-- Header -->
+    <header class="max-w-5xl mx-auto mb-10 text-center animate-fade-in">
+        <div class="inline-block p-4 rounded-full bg-white shadow-sm mb-4 border border-pastel-pink">
+            <img src="https://api.dicebear.com/7.x/notionists/svg?seed=Jimiii&backgroundColor=ffe4e6" alt="Avatar Jimiii" class="w-20 h-20 rounded-full">
+        </div>
+        <h1 class="text-4xl font-bold text-gray-800 mb-2">Hai, Jimiii! 💖✨</h1>
+        <p class="text-lg text-gray-500">Selamat datang di ruang personalmu. Yuk atur tabungan dan jadwalmu hari ini!</p>
+    </header>
+
+    <!-- Main Container -->
+    <main class="max-w-5xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8">
+        
+        <!-- ================= LEFT COLUMN: TABUNGAN ================= -->
+        <section class="lg:col-span-5 space-y-6">
+            
+            <!-- Balance Card -->
+            <div class="glass-card rounded-3xl p-8 text-center relative overflow-hidden transition-transform hover:-translate-y-1 duration-300">
+                <div class="absolute top-0 right-0 p-4 opacity-20">
+                    <i class="fa-solid fa-piggy-bank text-6xl text-pink-500"></i>
+                </div>
+                <h2 class="text-xl font-semibold text-gray-600 mb-2">Total Tabungan Kamu 💰</h2>
+                <div id="totalBalance" class="text-4xl font-bold text-pink-500 mb-4 tracking-tight">Rp 0</div>
+                <div class="flex justify-center space-x-2">
+                    <span class="bg-pastel-green text-green-700 text-xs px-3 py-1 rounded-full font-medium"><i class="fa-solid fa-arrow-trend-up mr-1"></i> Semangat Nabung!</span>
+                </div>
+            </div>
+
+            <!-- Transaction Form Card -->
+            <div class="glass-card rounded-3xl p-6">
+                <h3 class="text-lg font-semibold text-gray-700 mb-4"><i class="fa-solid fa-wallet text-pastel-purple mr-2"></i> Catat Keuangan</h3>
+                
+                <div class="space-y-4">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-600 mb-1">Jumlah (Rp)</label>
+                        <input type="number" id="transAmount" placeholder="Contoh: 50000" class="input-aesthetic w-full rounded-2xl px-4 py-3 text-gray-700">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-600 mb-1">Catatan</label>
+                        <input type="text" id="transNote" placeholder="Contoh: Jajan seblak / Uang saku" class="input-aesthetic w-full rounded-2xl px-4 py-3 text-gray-700">
+                    </div>
+                    <div class="flex gap-3 pt-2">
+                        <button onclick="addTransaction('in')" class="flex-1 bg-gradient-to-r from-green-400 to-emerald-400 hover:from-green-500 hover:to-emerald-500 text-white font-semibold py-3 px-4 rounded-2xl shadow-lg shadow-green-200 transition-all active:scale-95">
+                            <i class="fa-solid fa-plus mr-1"></i> Masuk
+                        </button>
+                        <button onclick="addTransaction('out')" class="flex-1 bg-gradient-to-r from-red-400 to-rose-400 hover:from-red-500 hover:to-rose-500 text-white font-semibold py-3 px-4 rounded-2xl shadow-lg shadow-rose-200 transition-all active:scale-95">
+                            <i class="fa-solid fa-minus mr-1"></i> Keluar
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Transaction History -->
+            <div class="glass-card rounded-3xl p-6">
+                <div class="flex justify-between items-center mb-4">
+                    <h3 class="text-lg font-semibold text-gray-700"><i class="fa-solid fa-clock-rotate-left text-pastel-blue mr-2"></i> Riwayat</h3>
+                    <button onclick="clearTransactions()" class="text-xs text-red-400 hover:text-red-600"><i class="fa-solid fa-trash"></i> Bersihkan</button>
+                </div>
+                <div id="transactionList" class="space-y-3 max-h-60 overflow-y-auto pr-2">
+                    <!-- Transactions will be injected here -->
+                    <p class="text-center text-sm text-gray-400 py-4 italic">Belum ada catatan keuangan nih~</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= RIGHT COLUMN: JADWAL & RUTINITAS ================= -->
+        <section class="lg:col-span-7 space-y-6">
+            
+            <!-- Add Schedule Form -->
+            <div class="glass-card rounded-3xl p-6 border-t-4 border-t-pastel-purple">
+                <h3 class="text-lg font-semibold text-gray-700 mb-4"><i class="fa-solid fa-calendar-star text-yellow-400 mr-2"></i> Tambah Kegiatan Jimiii 📝</h3>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+                    <div class="md:col-span-2">
+                        <label class="block text-sm font-medium text-gray-600 mb-1">Nama Kegiatan / Momen</label>
+                        <input type="text" id="activityTitle" placeholder="Contoh: Nonton drakor kesayangan, Lari sore..." class="input-aesthetic w-full rounded-2xl px-4 py-3 text-gray-700">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-600 mb-1">Kategori</label>
+                        <select id="activityCategory" class="input-aesthetic w-full rounded-2xl px-4 py-3 text-gray-700 appearance-none">
+                            <option value="rutinitas">📅 Rutinitas Harian</option>
+                            <option value="hobi">🎨 Hobi & Waktu Luang</option>
+                            <option value="spesial">✨ Momen Spesial</option>
+                            <option value="belajar">📚 Belajar / Tugas</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-600 mb-1">Waktu</label>
+                        <input type="time" id="activityTime" class="input-aesthetic w-full rounded-2xl px-4 py-3 text-gray-700">
+                    </div>
+                </div>
+                <button onclick="addActivity()" class="w-full bg-gradient-to-r from-purple-400 to-pink-400 hover:from-purple-500 hover:to-pink-500 text-white font-semibold py-3 px-4 rounded-2xl shadow-lg shadow-purple-200 transition-all active:scale-95">
+                    <i class="fa-solid fa-paper-plane mr-2"></i> Tambahkan ke Jadwal
+                </button>
+            </div>
+
+            <!-- Schedule List -->
+            <div class="glass-card rounded-3xl p-6 min-h-[400px]">
+                <div class="flex flex-col sm:flex-row justify-between items-center mb-6">
+                    <h3 class="text-lg font-semibold text-gray-700 mb-2 sm:mb-0"><i class="fa-solid fa-list-check text-pastel-pink mr-2"></i> Jadwal Jimiii Hari Ini 🌸</h3>
+                    <!-- Filter Chips -->
+                    <div class="flex gap-2 overflow-x-auto pb-2 sm:pb-0 w-full sm:w-auto">
+                        <button onclick="filterActivity('all')" class="text-xs px-3 py-1 rounded-full bg-gray-800 text-white font-medium hover:bg-gray-700 transition">Semua</button>
+                        <button onclick="filterActivity('rutinitas')" class="text-xs px-3 py-1 rounded-full bg-blue-100 text-blue-700 font-medium hover:bg-blue-200 transition">Rutinitas</button>
+                        <button onclick="filterActivity('hobi')" class="text-xs px-3 py-1 rounded-full bg-pink-100 text-pink-700 font-medium hover:bg-pink-200 transition">Hobi</button>
+                        <button onclick="filterActivity('spesial')" class="text-xs px-3 py-1 rounded-full bg-yellow-100 text-yellow-700 font-medium hover:bg-yellow-200 transition">Spesial</button>
+                    </div>
+                </div>
+
+                <div id="activityList" class="space-y-4">
+                    <!-- Activities will be injected here -->
+                </div>
+            </div>
+
+        </section>
+    </main>
+
+    <footer class="mt-12 text-center text-sm text-gray-400 pb-8">
+        <p>Dibuat dengan penuh ❤️ untuk Jimiii &copy; 2026</p>
+    </footer>
+
+    <!-- Script Application Logic -->
+    <script>
+        // State Management
+        let appData = {
+            transactions: [],
+            activities: []
+        };
+
+        let currentFilter = 'all';
+
+        // Initialize App
+        function initApp() {
+            const savedData = localStorage.getItem('jimiii_app_data');
+            if (savedData) {
+                appData = JSON.parse(savedData);
+            }
+            updateUI();
+        }
+
+        function saveData() {
+            localStorage.setItem('jimiii_app_data', JSON.stringify(appData));
+            updateUI();
+        }
+
+        // ================= TABUNGAN LOGIC =================
+
+        function formatCurrency(amount) {
+            return new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', minimumFractionDigits: 0 }).format(amount);
+        }
+
+        function addTransaction(type) {
+            const amountInput = document.getElementById('transAmount');
+            const noteInput = document.getElementById('transNote');
+            
+            const amount = parseInt(amountInput.value);
+            const note = noteInput.value.trim() || (type === 'in' ? 'Tabungan Masuk' : 'Pengeluaran');
+
+            if (!amount || amount <= 0) {
+                alert('Jimiii, masukin jumlah uang yang bener yaa! 🥺');
+                return;
+            }
+
+            const newTrans = {
+                id: Date.now(),
+                type: type,
+                amount: amount,
+                note: note,
+                date: new Date().toLocaleString('id-ID', { day: 'numeric', month: 'short', hour: '2-digit', minute:'2-digit' })
+            };
+
+            appData.transactions.unshift(newTrans);
+            saveData();
+
+            // Clear inputs
+            amountInput.value = '';
+            noteInput.value = '';
+        }
+
+        function clearTransactions() {
+            if(confirm('Yakin mau hapus semua riwayat keuangan Jimiii? 🥺')) {
+                appData.transactions = [];
+                saveData();
+            }
+        }
+
+        function deleteTransaction(id) {
+            appData.transactions = appData.transactions.filter(t => t.id !== id);
+            saveData();
+        }
+
+        function renderTransactions() {
+            const listEl = document.getElementById('transactionList');
+            const balanceEl = document.getElementById('totalBalance');
+            
+            let balance = 0;
+            listEl.innerHTML = '';
+
+            if (appData.transactions.length === 0) {
+                listEl.innerHTML = '<p class="text-center text-sm text-gray-400 py-4 italic">Belum ada catatan keuangan nih~ Yuk mulai nabung! 💖</p>';
+            }
+
+            appData.transactions.forEach(t => {
+                // Calculate balance
+                if (t.type === 'in') balance += t.amount;
+                else balance -= t.amount;
+
+                // Render item
+                const isIncome = t.type === 'in';
+                const icon = isIncome ? '<i class="fa-solid fa-arrow-down text-green-500"></i>' : '<i class="fa-solid fa-arrow-up text-red-500"></i>';
+                const amountColor = isIncome ? 'text-green-600' : 'text-red-600';
+                const sign = isIncome ? '+' : '-';
+
+                const el = document.createElement('div');
+                el.className = 'flex items-center justify-between p-3 bg-white rounded-2xl shadow-sm border border-gray-100 animate-fade-in group';
+                el.innerHTML = `
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full bg-gray-50 flex items-center justify-center text-lg">
+                            ${icon}
+                        </div>
+                        <div>
+                            <p class="text-sm font-semibold text-gray-700">${t.note}</p>
+                            <p class="text-xs text-gray-400">${t.date}</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <p class="font-bold ${amountColor}">${sign}${formatCurrency(t.amount)}</p>
+                        <button onclick="deleteTransaction(${t.id})" class="text-gray-300 hover:text-red-500 transition opacity-0 group-hover:opacity-100"><i class="fa-solid fa-xmark"></i></button>
+                    </div>
+                `;
+                listEl.appendChild(el);
+            });
+
+            balanceEl.innerText = formatCurrency(balance);
+        }
+
+
+        // ================= JADWAL & RUTINITAS LOGIC =================
+
+        const categoryConfig = {
+            'rutinitas': { color: 'bg-blue-100 text-blue-700 border-blue-200', icon: 'fa-calendar-day' },
+            'hobi': { color: 'bg-pink-100 text-pink-700 border-pink-200', icon: 'fa-palette' },
+            'spesial': { color: 'bg-yellow-100 text-yellow-800 border-yellow-200', icon: 'fa-star' },
+            'belajar': { color: 'bg-purple-100 text-purple-700 border-purple-200', icon: 'fa-book-open' }
+        };
+
+        function addActivity() {
+            const titleInput = document.getElementById('activityTitle');
+            const catInput = document.getElementById('activityCategory');
+            const timeInput = document.getElementById('activityTime');
+
+            if (!titleInput.value.trim() || !timeInput.value) {
+                alert('Jimiii, isi nama kegiatan dan waktunya dulu yaa! 📝✨');
+                return;
+            }
+
+            const newAct = {
+                id: Date.now(),
+                title: titleInput.value.trim(),
+                category: catInput.value,
+                time: timeInput.value,
+                completed: false
+            };
+
+            // Sort logic: keep chronological
+            appData.activities.push(newAct);
+            appData.activities.sort((a, b) => a.time.localeCompare(b.time));
+            
+            saveData();
+
+            // Clear inputs
+            titleInput.value = '';
+            timeInput.value = '';
+        }
+
+        function toggleActivity(id) {
+            const index = appData.activities.findIndex(a => a.id === id);
+            if (index !== -1) {
+                appData.activities[index].completed = !appData.activities[index].completed;
+                saveData();
+            }
+        }
+
+        function deleteActivity(id) {
+            appData.activities = appData.activities.filter(a => a.id !== id);
+            saveData();
+        }
+
+        function filterActivity(cat) {
+            currentFilter = cat;
+            renderActivities();
+        }
+
+        function renderActivities() {
+            const listEl = document.getElementById('activityList');
+            listEl.innerHTML = '';
+
+            let filtered = appData.activities;
+            if (currentFilter !== 'all') {
+                filtered = appData.activities.filter(a => a.category === currentFilter);
+            }
+
+            if (filtered.length === 0) {
+                listEl.innerHTML = `
+                    <div class="text-center py-10">
+                        <img src="https://cdn3d.iconscout.com/3d/premium/thumb/empty-box-5304381-4422998.png" alt="Empty" class="w-32 mx-auto opacity-50 mb-3">
+                        <p class="text-gray-400 italic">Belum ada kegiatan di kategori ini. Santai dulu yuk Jimiii~ 🍵</p>
+                    </div>
+                `;
+                return;
+            }
+
+            filtered.forEach(a => {
+                const conf = categoryConfig[a.category];
+                const isDone = a.completed;
+                
+                const el = document.createElement('div');
+                el.className = `flex items-center justify-between p-4 bg-white border ${conf.color.split(' ')[2]} rounded-2xl shadow-sm hover:shadow-md transition-all animate-fade-in ${isDone ? 'opacity-60 bg-gray-50' : ''}`;
+                
+                el.innerHTML = `
+                    <div class="flex items-center gap-4 cursor-pointer flex-1" onclick="toggleActivity(${a.id})">
+                        <div class="w-6 h-6 rounded-md border-2 flex items-center justify-center transition-colors ${isDone ? 'bg-pink-400 border-pink-400' : 'border-gray-300'}">
+                            ${isDone ? '<i class="fa-solid fa-check text-white text-xs"></i>' : ''}
+                        </div>
+                        <div>
+                            <div class="flex items-center gap-2 mb-1">
+                                <span class="text-xs px-2 py-0.5 rounded-full ${conf.color} font-medium flex items-center gap-1">
+                                    <i class="fa-solid ${conf.icon}"></i> ${a.category.charAt(0).toUpperCase() + a.category.slice(1)}
+                                </span>
+                                <span class="text-xs text-gray-500 font-semibold bg-gray-100 px-2 py-0.5 rounded-full"><i class="fa-regular fa-clock mr-1"></i>${a.time}</span>
+                            </div>
+                            <p class="${isDone ? 'line-through text-gray-400' : 'text-gray-700'} font-medium text-lg">${a.title}</p>
+                        </div>
+                    </div>
+                    <button onclick="deleteActivity(${a.id})" class="w-10 h-10 rounded-full flex items-center justify-center text-red-300 hover:bg-red-50 hover:text-red-500 transition-colors ml-2">
+                        <i class="fa-solid fa-trash-can"></i>
+                    </button>
+                `;
+                listEl.appendChild(el);
+            });
+        }
+
+        // Main Update UI wrapper
+        function updateUI() {
+            renderTransactions();
+            renderActivities();
+        }
+
+        // Run on load
+        window.onload = initApp;
+
+    </script>
+</body>
+</html>
